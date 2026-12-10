@@ -1,0 +1,372 @@
+/* Dataset archive: minimalist KPI row, soft filter bezel, active chips, @container table */
+.summary-band {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.85rem;
+    margin-block-end: 1.35rem;
+}
+
+.summary-kpi {
+    padding: 1rem 1.15rem;
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+    transition: border-color 150ms ease, transform 220ms var(--ease-spring);
+}
+
+.summary-kpi:hover {
+    border-color: var(--hairline-strong);
+    transform: translateY(-1px);
+}
+
+.summary-kpi strong {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    line-height: 1.18;
+}
+
+.summary-kpi span {
+    font-size: 0.78rem;
+    color: var(--muted);
+}
+
+.filter-ledger {
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    margin-block-end: 1rem;
+    box-shadow: var(--shadow-card);
+    display: grid;
+    grid-template-columns: minmax(12rem, 1.4fr) repeat(3, minmax(8.5rem, 1fr));
+    gap: 0.9rem 0.95rem;
+    align-items: end;
+}
+
+.filter-group label {
+    display: block;
+    font-size: 0.79rem;
+    font-weight: 600;
+    margin-block-end: 0.35rem;
+    color: var(--muted);
+}
+
+.filter-flags {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem 1rem;
+    padding-block-start: 0.8rem;
+    border-block-start: 1px solid var(--hairline);
+}
+
+.flag-checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 1.25rem;
+}
+
+.inline-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-block-size: 44px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--ink);
+    cursor: pointer;
+    user-select: none;
+}
+
+.filter-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Dismissible active filter chips */
+.active-chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin-block-end: 1rem;
+}
+
+.filter-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-block-size: 34px;
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-pill);
+    background: var(--inset);
+    color: var(--ink);
+    border: 1px solid var(--hairline-strong);
+    font-size: 0.78rem;
+    font-weight: 600;
+    transition: background-color 140ms ease, border-color 140ms ease, transform 180ms var(--ease-spring);
+}
+
+.filter-chip:hover {
+    background: var(--surface);
+    border-color: var(--ink);
+    transform: translateY(-1px);
+}
+
+/* Container-query responsive table */
+.table-shell {
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+}
+
+.table-wrapper {
+    overflow: auto;
+    max-inline-size: 100%;
+    container-type: inline-size;
+}
+
+.dataset-table {
+    inline-size: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.855rem;
+    text-align: start;
+}
+
+.dataset-table caption {
+    text-align: start;
+    padding: 0.85rem 1.15rem;
+    font-size: 0.79rem;
+    color: var(--muted);
+    background: var(--surface);
+    border-block-end: 1px solid var(--hairline);
+}
+
+.dataset-table thead {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+}
+
+.dataset-table thead th {
+    background: var(--inset-soft);
+    color: var(--muted);
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 0.78rem 0.85rem;
+    border-block-end: 1px solid var(--hairline);
+    white-space: nowrap;
+    text-align: start;
+}
+
+.dataset-table thead th small {
+    font-weight: 400;
+    color: var(--muted);
+}
+
+.dataset-table tbody th,
+.dataset-table tbody td {
+    padding: 0.78rem 0.85rem;
+    border-block-end: 1px solid var(--hairline);
+    vertical-align: middle;
+    transition: background-color 120ms ease;
+}
+
+.dataset-table tbody th {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 1;
+    background: var(--surface);
+    font-family: var(--font-mono);
+    font-weight: 600;
+    white-space: nowrap;
+    text-align: start;
+    border-inline-end: 1px solid var(--hairline);
+}
+
+.dataset-table tbody tr:hover th,
+.dataset-table tbody tr:hover td {
+    background: var(--surface-hover);
+}
+
+.dataset-table .num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+    white-space: nowrap;
+}
+
+.cell-landuse {
+    min-inline-size: 9.5rem;
+    max-inline-size: 14rem;
+    line-height: 1.4;
+}
+
+.cell-status {
+    display: flex;
+    flex-direction: column;
+    gap: 0.22rem;
+    align-items: flex-start;
+}
+
+.disagree-note {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.empty-ledger {
+    padding: 3.5rem 1.5rem;
+    text-align: center;
+}
+
+.empty-ledger h2 {
+    font-size: 1.25rem;
+    margin-block-end: 0.4rem;
+}
+
+.empty-ledger p {
+    margin: 0 auto 1.25rem;
+    max-inline-size: 44ch;
+}
+
+.pagination-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.25rem;
+    padding: 0.9rem 1.15rem;
+    border-block-start: 1px solid var(--hairline);
+    background: var(--surface);
+    font-size: 0.83rem;
+    color: var(--muted);
+}
+
+.pagination-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.pagination-page {
+    font-family: var(--font-mono);
+    font-size: 0.79rem;
+    font-weight: 600;
+    color: var(--ink);
+    padding-inline: 0.4rem;
+}
+
+@container (width < 760px) {
+    .dataset-table,
+    .dataset-table tbody,
+    .dataset-table tr,
+    .dataset-table tbody th,
+    .dataset-table tbody td {
+        display: block;
+    }
+
+    .dataset-table caption {
+        display: block;
+    }
+
+    .dataset-table thead {
+        display: none;
+    }
+
+    .dataset-table tbody {
+        padding: 0.8rem;
+        display: grid;
+        gap: 0.8rem;
+        background: var(--canvas);
+    }
+
+    .dataset-table tbody tr {
+        border: 1px solid var(--hairline);
+        border-radius: var(--radius-md);
+        background: var(--surface);
+        overflow: hidden;
+        box-shadow: var(--shadow-card);
+    }
+
+    .dataset-table tbody th {
+        position: sticky;
+        inset-block-start: 0;
+        inset-inline-start: auto;
+        z-index: 2;
+        background: var(--inset-soft);
+        border-inline-end: 0;
+        border-block-end: 1px solid var(--hairline);
+        padding: 0.65rem 0.95rem;
+    }
+
+    .dataset-table tbody td {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding: 0.54rem 0.95rem;
+        text-align: end;
+    }
+
+    .dataset-table tbody td:last-child {
+        border-block-end: 0;
+    }
+
+    .dataset-table tbody td[data-label]::before {
+        content: attr(data-label);
+        font-size: 0.76rem;
+        font-weight: 500;
+        color: var(--muted);
+        text-align: start;
+        font-family: var(--font-sans);
+    }
+
+    .dataset-table tbody td.empty-cell {
+        display: block;
+        text-align: center;
+    }
+
+    .dataset-table tbody td.empty-cell::before {
+        content: none;
+    }
+
+    .cell-landuse {
+        max-inline-size: none;
+        min-inline-size: 0;
+    }
+
+    .cell-status {
+        align-items: flex-end;
+    }
+}
+
+@media (max-width: 960px) {
+    .summary-band,
+    .filter-ledger {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 560px) {
+    .filter-ledger {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .pagination-nav {
+        inline-size: 100%;
+        justify-content: space-between;
+    }
+}

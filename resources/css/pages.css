@@ -1,0 +1,538 @@
+/* Prediction simulator and methodology pages */
+.worksheet-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    gap: 1.35rem;
+    align-items: start;
+}
+
+.worksheet-panel {
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-lg);
+    padding: clamp(1.3rem, 2.5vw, 1.85rem);
+    box-shadow: var(--shadow-card);
+}
+
+.worksheet-head {
+    padding-block-end: 0.9rem;
+    margin-block-end: 1.2rem;
+    border-block-end: 1px solid var(--hairline);
+}
+
+.worksheet-head h2 {
+    margin-block-end: 0.2rem;
+}
+
+.worksheet-head p {
+    margin: 0;
+    font-size: 0.85rem;
+}
+
+/* Real Tuban quick-fill preset pills */
+.preset-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin-block-end: 1.25rem;
+}
+
+.preset-label {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--muted);
+    margin-inline-end: 0.15rem;
+}
+
+.preset-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-block-size: 36px;
+    padding: 0.28rem 0.78rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--hairline-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 0.78rem;
+    font-weight: 600;
+    transition: border-color 140ms ease, background-color 140ms ease, transform 200ms var(--ease-spring);
+}
+
+.preset-btn:hover {
+    border-color: var(--ink);
+    background: var(--inset-soft);
+    transform: translateY(-1px);
+}
+
+.preset-btn:active {
+    transform: scale(0.96);
+}
+
+.param-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.1rem 1rem;
+}
+
+.param-field {
+    display: flex;
+    flex-direction: column;
+}
+
+.param-field.is-full {
+    grid-column: 1 / -1;
+}
+
+.param-field label {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-block-end: 0.14rem;
+}
+
+.field-hint {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+    margin-block-end: 0.4rem;
+}
+
+.unit-wrap {
+    position: relative;
+}
+
+.unit-wrap input {
+    padding-inline-end: 3rem;
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+}
+
+.unit-suffix {
+    position: absolute;
+    inset-inline-end: 0.8rem;
+    inset-block-start: 50%;
+    transform: translateY(-50%);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--muted);
+    pointer-events: none;
+}
+
+.field-error {
+    display: none;
+    align-items: flex-start;
+    gap: 0.35rem;
+    margin-block-start: 0.35rem;
+    font-size: 0.79rem;
+    font-weight: 600;
+    color: var(--high-text);
+}
+
+.param-field:has(:is(input, select):is(:user-invalid, .user-invalid-fallback)) .field-error {
+    display: flex;
+}
+
+.form-alert {
+    margin-block-start: 1rem;
+    padding: 0.82rem 1rem;
+    background: var(--high-bg);
+    color: var(--high-text);
+    border: 1px solid var(--high-border);
+    border-radius: var(--radius-sm);
+    font-size: 0.84rem;
+    font-weight: 500;
+}
+
+.range-warning {
+    margin-block-start: 0.95rem;
+    padding: 0.74rem 0.95rem;
+    background: var(--transition-bg);
+    color: var(--transition-text);
+    border: 1px solid var(--transition-border);
+    border-radius: var(--radius-sm);
+    font-size: 0.8rem;
+}
+
+.worksheet-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.7rem;
+    margin-block-start: 1.45rem;
+    padding-block-start: 1.1rem;
+    border-block-start: 1px solid var(--hairline);
+}
+
+/* Prediction output panel */
+.result-panel {
+    background: var(--inset-soft);
+    border: 1px dashed var(--hairline-strong);
+    border-radius: var(--radius-lg);
+    padding: clamp(1.3rem, 2.5vw, 1.85rem);
+    min-block-size: 26rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transition: border-color 220ms ease, background-color 220ms ease;
+}
+
+.result-panel.has-result {
+    background: var(--surface);
+    border-style: solid;
+    border-color: var(--hairline);
+    box-shadow: var(--shadow-card);
+    justify-content: flex-start;
+}
+
+.result-empty-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.73rem;
+    font-weight: 600;
+    color: var(--muted);
+    margin-block-end: 0.4rem;
+}
+
+.result-empty p {
+    max-inline-size: 38ch;
+    margin-block-end: 0;
+}
+
+.result-tiers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin-block-end: 1rem;
+}
+
+.result-tier-box {
+    padding: 0.9rem;
+    border-radius: var(--radius-md);
+    background: var(--inset-soft);
+    border: 1px solid var(--hairline);
+}
+
+.result-tier-box h3 {
+    font-size: 0.76rem;
+    color: var(--muted);
+    font-weight: 500;
+    margin-block-end: 0.45rem;
+}
+
+.result-tier-box .risk-badge {
+    font-size: 0.88rem;
+    padding: 0.32rem 0.72rem;
+}
+
+.result-tier-box p {
+    font-size: 0.73rem;
+    margin: 0.42rem 0 0;
+}
+
+.threshold-meter {
+    margin-block: 1rem;
+    padding: 0.85rem 0.95rem;
+    border-radius: var(--radius-md);
+    background: var(--inset-soft);
+    border: 1px solid var(--hairline);
+}
+
+.threshold-track {
+    position: relative;
+    block-size: 0.5rem;
+    border-radius: var(--radius-pill);
+    background: var(--inset);
+    margin-block: 0.45rem 0.3rem;
+}
+
+.threshold-fill {
+    display: block;
+    block-size: 100%;
+    border-radius: var(--radius-pill);
+    background: var(--low);
+    transition: width 520ms var(--ease-drawer);
+}
+
+.threshold-fill.is-transition {
+    background: var(--medium-fill);
+}
+
+.threshold-gate {
+    position: absolute;
+    inset-inline-start: 85%;
+    inset-block: -3px;
+    inline-size: 2px;
+    border-radius: 2px;
+    background: var(--ink);
+}
+
+.diag-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65rem;
+    margin-block-start: 1.05rem;
+}
+
+.diag-cell {
+    background: var(--inset-soft);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-sm);
+    padding: 0.68rem 0.82rem;
+}
+
+.diag-cell span {
+    display: block;
+    font-size: 0.7rem;
+    color: var(--muted);
+}
+
+.diag-cell strong {
+    font-family: var(--font-mono);
+    font-size: 0.83rem;
+    color: var(--ink);
+}
+
+.worksheet-note {
+    margin-block-start: 1.5rem;
+}
+
+/* Methodology page */
+.method-top-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.68fr);
+    gap: 1.35rem;
+    align-items: start;
+}
+
+.method-prose {
+    min-inline-size: 0;
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-lg);
+    padding: clamp(1.35rem, 2.8vw, 2rem);
+    box-shadow: var(--shadow-card);
+}
+
+.method-prose p {
+    max-inline-size: 66ch;
+}
+
+.step-ledger {
+    list-style: none;
+    padding: 0;
+    margin: 1.4rem 0 0;
+    counter-reset: stage;
+    display: grid;
+    gap: 0.65rem;
+}
+
+.step-ledger li {
+    counter-increment: stage;
+    display: grid;
+    grid-template-columns: 2.3rem minmax(0, 1fr);
+    gap: 0.8rem;
+    padding: 0.95rem 1.05rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--hairline);
+    background: var(--inset-soft);
+    transition: border-color 160ms ease, background-color 160ms ease, transform 240ms var(--ease-spring);
+}
+
+.step-ledger li:hover {
+    border-color: var(--hairline-strong);
+    background: var(--surface);
+    transform: translateX(3px);
+}
+
+.step-ledger li::before {
+    content: "0" counter(stage);
+    display: grid;
+    place-items: center;
+    inline-size: 2.15rem;
+    block-size: 2.15rem;
+    border-radius: 9px;
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+}
+
+.step-ledger strong {
+    display: block;
+    font-size: 0.92rem;
+    color: var(--ink);
+    margin-block-end: 0.16rem;
+}
+
+.step-ledger p {
+    margin: 0;
+    font-size: 0.84rem;
+}
+
+.method-aside {
+    min-inline-size: 0;
+    display: grid;
+    gap: 1.15rem;
+}
+
+.spec-box {
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-lg);
+    padding: 1.35rem;
+    box-shadow: var(--shadow-card);
+}
+
+.spec-list {
+    margin: 0.75rem 0 0;
+    display: grid;
+    gap: 0.48rem;
+}
+
+.spec-list > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-block-end: 0.44rem;
+    border-block-end: 1px solid var(--hairline);
+    font-size: 0.8125rem;
+}
+
+.spec-list > div:last-child {
+    border-block-end: 0;
+    padding-block-end: 0;
+}
+
+.spec-list dt { color: var(--muted); }
+
+.spec-list dd {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-weight: 600;
+    text-align: end;
+}
+
+.pca-bar-group {
+    display: grid;
+    gap: 0.8rem;
+    margin-block: 0.85rem 0.95rem;
+}
+
+.pca-bar-track {
+    block-size: 0.46rem;
+    background: var(--inset);
+    border-radius: var(--radius-pill);
+    overflow: hidden;
+}
+
+.pca-bar-track > span {
+    display: block;
+    block-size: 100%;
+    border-radius: var(--radius-pill);
+    background: var(--low);
+}
+
+.pca-bar-track > span.is-accent {
+    background: var(--accent);
+}
+
+/* Signed diverging PCA loading meter */
+.diverge-track {
+    position: relative;
+    inline-size: 5.5rem;
+    block-size: 0.38rem;
+    background: var(--inset);
+    border-radius: var(--radius-pill);
+    overflow: hidden;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.diverge-zero {
+    position: absolute;
+    inset-inline-start: 50%;
+    inset-block: 0;
+    inline-size: 1px;
+    background: var(--hairline-strong);
+}
+
+.diverge-fill {
+    position: absolute;
+    inset-block: 0;
+    background: var(--accent);
+}
+
+.diverge-fill.is-neg {
+    background: var(--high);
+}
+
+.score-pips {
+    display: inline-flex;
+    gap: 3px;
+    margin-inline-end: 0.45rem;
+    vertical-align: middle;
+}
+
+.score-pips span {
+    inline-size: 7px;
+    block-size: 7px;
+    border-radius: 2px;
+    background: var(--inset);
+}
+
+.score-pips span.is-on {
+    background: var(--action-bg);
+}
+
+.method-two-col {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.25rem;
+    margin-block-start: clamp(2rem, 3.8vw, 3rem);
+}
+
+.method-two-col > * {
+    min-inline-size: 0;
+}
+
+.limits-box {
+    min-inline-size: 0;
+    margin-block-start: clamp(2rem, 3.8vw, 3rem);
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-lg);
+    padding: 1.45rem 1.65rem;
+    box-shadow: var(--shadow-card);
+}
+
+.limits-box ul {
+    margin: 0.65rem 0 0;
+    padding-inline-start: 1.2rem;
+    display: grid;
+    gap: 0.45rem;
+    color: var(--muted);
+    font-size: 0.86rem;
+}
+
+@media (max-width: 960px) {
+    .worksheet-grid,
+    .method-top-grid,
+    .method-two-col {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 580px) {
+    .param-grid,
+    .result-tiers,
+    .diag-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .worksheet-actions .btn-primary {
+        inline-size: 100%;
+    }
+}
